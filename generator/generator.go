@@ -106,7 +106,7 @@ func (t *TypeScriptGRPCGatewayGenerator) generateFile(fileData *data.File, tmpl 
 	}
 
 	fileName := fileData.TSFileName
-	content := strings.TrimSpace(w.String())
+	content := strings.TrimSpace(w.String()) + "\n"
 
 	return &plugin.CodeGeneratorResponse_File{
 		Name:           &fileName,
@@ -123,7 +123,7 @@ func (t *TypeScriptGRPCGatewayGenerator) generateFetchModule(tmpl *template.Temp
 		return nil, errors.Wrapf(err, "error generating fetch module at %s", fileName)
 	}
 
-	content := strings.TrimSpace(w.String())
+	content := strings.TrimSpace(w.String()) + "\n"
 	return &plugin.CodeGeneratorResponse_File{
 		Name:           &fileName,
 		InsertionPoint: nil,
